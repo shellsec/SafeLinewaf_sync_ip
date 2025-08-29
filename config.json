@@ -1,0 +1,90 @@
+{
+  "waf_instances": [
+    {
+      "name": "WAF-server01",
+      "base_url": "https://192.168.1.100:9443",
+      "api_token": "A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6",
+      "enabled": true,
+      "ip_groups": [
+        {
+          "id": 4,
+          "reference": "http://192.168.1.200:8000/api/blacklist/ips",
+          "comment": "限制具体IP访问",
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "reference": "https://example.com/another-blacklist.txt",
+          "comment": "另一个黑名单IP地址库",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "WAF-server02",
+      "base_url": "https://192.168.1.101:9443",
+      "api_token": "Q7R8S9T0U1V2W3X4Y5Z6A7B8C9D0E1F2",
+      "enabled": true,
+      "ip_groups": [
+        {
+          "id": 4,
+          "reference": "http://192.168.1.200:8000/api/blacklist/ips",
+          "comment": "限制具体IP访问",
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "reference": "https://example.com/another-blacklist.txt",
+          "comment": "另一个黑名单IP地址库",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "WAF-server03",
+      "base_url": "https://192.168.1.102:9443",
+      "api_token": "M3N4O5P6Q7R8S9T0U1V2W3X4Y5Z6A7B8",
+      "enabled": true,
+      "ip_groups": [
+        {
+          "id": 3,
+          "reference": "http://192.168.1.200:8000/api/blacklist/ips",
+          "comment": "限制具体IP访问",
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "reference": "https://example.com/another-blacklist.txt",
+          "comment": "另一个黑名单IP地址库",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "WAF-server04",
+      "base_url": "https://192.168.1.103:9443",
+      "api_token": "Z9Y8X7W6V5U4T3S2R1Q0P9O8N7M6L5K4",
+      "enabled": true,
+      "ip_groups": [
+        {
+          "id": 3,
+          "reference": "http://192.168.1.200:8000/api/blacklist/ips",
+          "comment": "限制具体IP访问",
+          "enabled": true
+        },
+        {
+          "id": 8,
+          "reference": "https://example.com/another-blacklist.txt",
+          "comment": "另一个黑名单IP地址库",
+          "enabled": false
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "update_interval_minutes": 10,
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "log_level": "INFO"
+  }
+}

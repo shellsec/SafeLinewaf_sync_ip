@@ -1,0 +1,16 @@
+[Unit]
+Description=SafeLinewaf_sync_ip Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/SafeLinewaf_sync_ip
+ExecStart=/usr/bin/python3 /opt/SafeLinewaf_sync_ip/waf_sync_manager.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
